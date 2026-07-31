@@ -8,13 +8,6 @@ WeSafeChat — macOS menu-bar app (AppKit, no SwiftUI) that auto-hides WeChat on
 
 Side effects pushed to boundary, core is pure input→output. See [docs/architecture.md](docs/architecture.md) for design rationale and side effect classification.
 
-```
-main.swift → AppDelegate (NSApplicationDelegate)
-src/AppDelegate.swift      — thin shell: UI, system glue, action executor
-src/logic/Core.swift       — pure state machine: Event → [Action]  (100% coverage)
-src/logic/Migration.swift  — UserDefaults schema migration         (100% coverage)
-```
-
 **AppDelegate**: NSStatusBar/NSMenu, translates NSWorkspace/NSTimer to `core.handle(Event)`, executes returned `[Action]`.
 
 **Core**: Pure logic. No Cocoa imports. Receives `Event`, returns `[Action]`. All state lives here. Separately testable without AppKit.
@@ -27,7 +20,6 @@ UserDefaults schema upgrades are driven by `schemaVersion` (integer). See [docs/
 
 At a glance:
 - `Migration.runWith(defaults)` is called first in `applicationDidFinishLaunching`
-- Each migration step is a private static method (`migrateToV1`, `migrateToV2`, ...)
 - `schemaVersion` only increments when data shape changes, not on every release
 
 ## Development Commands
@@ -51,8 +43,6 @@ bash scripts/tag-release.sh 0.4.0     # validate + tag + push
 
 `swiftc main.swift src/*.swift src/logic/*.swift -framework Cocoa -framework ServiceManagement`. No Xcode, no SPM.
 
-Icon pipeline: resources/logo.png → sips (10 sizes) → iconutil → .icns → bundle Resources.
-
 ## CI/CD
 
 Tag push `v*` → GitHub Actions on `macos-latest` → build .app.zip → create Release → update Cask in `CaffreySun/homebrew-tap` (needs `TAP_TOKEN` secret).
@@ -66,7 +56,6 @@ Tag push `v*` → GitHub Actions on `macos-latest` → build .app.zip → create
 - Info.plist: LSUIElement=true (no dock icon)
 - Info.plist: keep CFBundleShortVersionString in sync with git tag. CFBundleVersion is auto-generated as yyMMddHHmm at build time.
 - CHANGELOG.md: newest version at the top, both in content sections and bottom reference links
-- Data migration: `schemaVersion` integer in UserDefaults, `Migration` struct with per-version `private static func`, see docs/migration.md
 - Tests: no XCTest/SPM. Compile test files + src files with `swiftc`, run executable → exit 0/1
 - Test pattern: `assertEqual(core.handle(event), [Action])` — equality comparison on Action lists
 - Coverage: `src/logic/` must be 100% line coverage. Enforced by `scripts/test.sh`
