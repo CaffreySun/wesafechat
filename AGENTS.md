@@ -57,15 +57,6 @@ Icon pipeline: resources/logo.png → sips (10 sizes) → iconutil → .icns →
 
 Tag push `v*` → GitHub Actions on `macos-latest` → build .app.zip → create Release → update Cask in `CaffreySun/homebrew-tap` (needs `TAP_TOKEN` secret).
 
-## Distribution
-
-```bash
-brew tap caffreysun/tap
-brew install --cask wesafechat
-```
-
-Cask `postflight` strips `com.apple.quarantine` xattr.
-
 ## Conventions
 
 - Timers: always `[weak self]`, invalidate before creating new, add to `RunLoop.current` .common mode
