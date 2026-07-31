@@ -51,7 +51,7 @@ jobs:
         run: bash scripts/test.sh
 
       - name: Build and package
-        run: bash scripts/release.sh "${GITHUB_REF##*/v}"
+        run: bash scripts/package.sh "${GITHUB_REF##*/v}"
 
       - name: Extract changelog
         run: |

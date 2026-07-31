@@ -25,19 +25,14 @@ At a glance:
 ## Development Commands
 
 ```bash
-bash install.sh --install --run     # build + install + launch
-bash install.sh --output ./build    # build to custom dir
-bash install.sh --test              # compile & run tests
-bash scripts/test.sh                # run tests directly
-swiftlint lint                      # check code style
-swiftlint lint --fix                # auto-fix safe violations
-bash scripts/check-release.sh 0.4.0  # pre-tag validation
-bash scripts/tag-release.sh 0.4.0     # validate + tag + push
+bash scripts/build.sh              # compile app to build/
+bash scripts/test.sh               # compile & run tests
+bash install.sh                    # build + install + launch (interactive)
+swiftlint lint                     # check code style
+swiftlint lint --fix               # auto-fix safe violations
+bash scripts/package.sh 0.4.0      # build + zip (CI)
+bash scripts/release.sh 0.4.0      # validate + tag + push
 ```
-
-## install.sh Flags
-
-`--install|--no-install` `--run|--no-run` `--link` `--output <dir>` `--test` — absent = interactive prompt.
 
 ## Build System
 

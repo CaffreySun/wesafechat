@@ -1,23 +1,56 @@
 #!/bin/bash
 set -e
+cd "$(dirname "$0")/.."
 
 VERSION="${1:?用法: bash scripts/release.sh <version>}"
+errors=0
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
-cd "$PROJECT_DIR"
+echo "==> 检查 v${VERSION} 发版就绪状态..."
 
-ZIP_NAME="WeSafeChat-v${VERSION}.app.zip"
-BUILD_DIR="build"
+# 1. Info.plist CFBundleShortVersionString matches version
+plist_ver=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Info.plist 2>/dev/null)
+if [ "$plist_ver" != "$VERSION" ]; then
+    echo "  ❌ Info.plist CFBundleShortVersionString ($plist_ver) != $VERSION"
+    errors=$((errors + 1))
+else
+    echo "  ✓ CFBundleShortVersionString = $VERSION"
+fi
 
-echo "==> 构建 ${VERSION}..."
-bash install.sh --no-install --output "$BUILD_DIR"
+# 2. Info.plist CFBundleVersion exists (auto-generated at build time)
+bundle_ver=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" Info.plist 2>/dev/null)
+if [ -n "$bundle_ver" ]; then
+    echo "  ✓ CFBundleVersion = $bundle_ver (build-time)"
+else
+    echo "  ❌ Info.plist CFBundleVersion is missing"
+    errors=$((errors + 1))
+fi
 
-echo "==> 打包 ${ZIP_NAME}..."
-cd "$BUILD_DIR"
-zip -rq "../${ZIP_NAME}" "WeSafeChat.app"
-cd ..
+# 3. CHANGELOG.md has a section for this version
+if awk "/^## \[$VERSION\]/{found=1} END{exit found ? 0 : 1}" CHANGELOG.md; then
+    echo "  ✓ CHANGELOG.md has ## [$VERSION] section"
+else
+    echo "  ❌ CHANGELOG.md missing section: ## [$VERSION]"
+    errors=$((errors + 1))
+fi
 
-SHA256=$(shasum -a 256 "$ZIP_NAME" | awk '{print $1}')
-echo "==> 完成: ${ZIP_NAME}"
-echo "    SHA256: ${SHA256}"
+# 4. No uncommitted changes
+if [ -z "$(git status --porcelain)" ]; then
+    echo "  ✓ Working tree is clean"
+else
+    echo "  ❌ Uncommitted changes present"
+    errors=$((errors + 1))
+fi
+
+echo
+if [ $errors -gt 0 ]; then
+    echo "❌ $errors check(s) failed. Fix them before tagging."
+    exit 1
+fi
+
+echo "==> 打 tag v${VERSION} 并推送..."
+git tag "v${VERSION}"
+git push origin "v${VERSION}"
+
+echo
+echo "==> v${VERSION} 已推送，CI 发版中..."
+echo "    https://github.com/CaffreySun/wesafechat/actions"
