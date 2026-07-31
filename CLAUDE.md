@@ -27,7 +27,6 @@ At a glance:
 ```bash
 bash scripts/build.sh              # compile app to build/
 bash scripts/test.sh               # compile & run tests
-bash install.sh                    # build + install + launch (interactive)
 swiftlint lint                     # check code style
 swiftlint lint --fix               # auto-fix safe violations
 bash scripts/package.sh 0.4.0      # build + zip (CI)
