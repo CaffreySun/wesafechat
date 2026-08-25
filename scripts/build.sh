@@ -13,6 +13,7 @@ mkdir -p "$CONTENTS"
 
 echo "==> 编译 ${APP_NAME}..."
 swiftc main.swift src/*.swift src/logic/*.swift -o "${CONTENTS}/${APP_NAME}" \
+  -target "$(uname -m)-apple-macosx13.0" \
   -framework Cocoa -framework ServiceManagement
 
 echo "==> 复制 Info.plist..."

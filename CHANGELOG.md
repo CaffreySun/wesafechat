@@ -3,6 +3,11 @@
 All notable changes to WeSafeChat.
 
 
+## [0.4.2] - 2026-08-25
+
+### Fixed
+- 修复 macOS 13–15 无法启动（提示需要 macOS 26）的问题：编译时显式指定部署目标为 macOS 13.0
+
 ## [0.4.1] - 2026-08-25
 
 ### Fixed
@@ -59,6 +64,7 @@ All notable changes to WeSafeChat.
 ### Fixed
 - 修复 `install.sh` 中缺失的 `*)` case 标签
 
+[0.4.2]: https://github.com/CaffreySun/wesafechat/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/CaffreySun/wesafechat/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/CaffreySun/wesafechat/compare/v0.3.4...v0.4.0
 [0.3.4]: https://github.com/CaffreySun/wesafechat/compare/v0.3.3...v0.3.4
