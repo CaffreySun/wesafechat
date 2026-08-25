@@ -3,6 +3,11 @@
 All notable changes to WeSafeChat.
 
 
+## [0.4.3] - 2026-08-25
+
+### Added
+- 支持 Intel Mac：构建产物改为 arm64 + x86_64 通用二进制
+
 ## [0.4.2] - 2026-08-25
 
 ### Fixed
@@ -64,6 +69,7 @@ All notable changes to WeSafeChat.
 ### Fixed
 - 修复 `install.sh` 中缺失的 `*)` case 标签
 
+[0.4.3]: https://github.com/CaffreySun/wesafechat/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/CaffreySun/wesafechat/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/CaffreySun/wesafechat/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/CaffreySun/wesafechat/compare/v0.3.4...v0.4.0

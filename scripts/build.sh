@@ -11,10 +11,16 @@ echo "==> 清理旧构建..."
 rm -rf "$APP_BUNDLE"
 mkdir -p "$CONTENTS"
 
-echo "==> 编译 ${APP_NAME}..."
-swiftc main.swift src/*.swift src/logic/*.swift -o "${CONTENTS}/${APP_NAME}" \
-  -target "$(uname -m)-apple-macosx13.0" \
+echo "==> 编译 ${APP_NAME} (universal)..."
+swiftc main.swift src/*.swift src/logic/*.swift -o "${CONTENTS}/${APP_NAME}-arm64" \
+  -target arm64-apple-macosx13.0 \
   -framework Cocoa -framework ServiceManagement
+swiftc main.swift src/*.swift src/logic/*.swift -o "${CONTENTS}/${APP_NAME}-x86_64" \
+  -target x86_64-apple-macosx13.0 \
+  -framework Cocoa -framework ServiceManagement
+lipo -create "${CONTENTS}/${APP_NAME}-arm64" "${CONTENTS}/${APP_NAME}-x86_64" \
+  -output "${CONTENTS}/${APP_NAME}"
+rm -f "${CONTENTS}/${APP_NAME}-arm64" "${CONTENTS}/${APP_NAME}-x86_64"
 
 echo "==> 复制 Info.plist..."
 BUILD_VERSION=$(date +%y%m%d%H%M)
