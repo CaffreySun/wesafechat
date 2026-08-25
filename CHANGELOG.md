@@ -3,6 +3,11 @@
 All notable changes to WeSafeChat.
 
 
+## [0.4.1] - 2026-08-25
+
+### Fixed
+- 修复 macOS 13–15 应用图标显示为方角的问题（图标源图加入圆角 alpha）
+
 ## [0.4.0] - 2026-07-23
 
 ### Changed
@@ -54,6 +59,7 @@ All notable changes to WeSafeChat.
 ### Fixed
 - 修复 `install.sh` 中缺失的 `*)` case 标签
 
+[0.4.1]: https://github.com/CaffreySun/wesafechat/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/CaffreySun/wesafechat/compare/v0.3.4...v0.4.0
 [0.3.4]: https://github.com/CaffreySun/wesafechat/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/CaffreySun/wesafechat/compare/v0.3.2...v0.3.3
