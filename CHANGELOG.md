@@ -3,6 +3,11 @@
 All notable changes to WeSafeChat.
 
 
+## [0.4.4] - 2026-08-25
+
+### Fixed
+- 修复应用图标偏大的问题：内容按 macOS 规范缩至约 82% 并加透明安全边
+
 ## [0.4.3] - 2026-08-25
 
 ### Added
@@ -69,6 +74,7 @@ All notable changes to WeSafeChat.
 ### Fixed
 - 修复 `install.sh` 中缺失的 `*)` case 标签
 
+[0.4.4]: https://github.com/CaffreySun/wesafechat/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/CaffreySun/wesafechat/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/CaffreySun/wesafechat/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/CaffreySun/wesafechat/compare/v0.4.0...v0.4.1
