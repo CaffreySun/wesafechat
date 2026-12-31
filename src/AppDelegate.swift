@@ -12,13 +12,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     let focusLossMenuItem = NSMenuItem(title: "无焦点隐藏", action: #selector(toggleFocusLoss), keyEquivalent: "")
     let idleDetectionMenuItem = NSMenuItem(title: "无操作隐藏", action: #selector(toggleIdleDetection), keyEquivalent: "")
     let autoLaunchMenuItem = NSMenuItem(title: "开机自启", action: #selector(toggleAutoLaunch), keyEquivalent: "")
+    static let delayOptions = [3, 5, 10, 30, 60]
     let focusLossDelayMenu = NSMenu()
-    let focusLossDelayItems: [NSMenuItem] = (1...10).map { i in
-        NSMenuItem(title: "\(i) 秒", action: #selector(setFocusLossDelay(_:)), keyEquivalent: "")
+    lazy var focusLossDelayItems: [NSMenuItem] = Self.delayOptions.map { seconds in
+        NSMenuItem(title: Self.delayTitle(seconds), action: #selector(setFocusLossDelay(_:)), keyEquivalent: "")
     }
     let idleDelayMenu = NSMenu()
-    let idleDelayItems: [NSMenuItem] = (1...10).map { i in
-        NSMenuItem(title: "\(i) 秒", action: #selector(setIdleDelay(_:)), keyEquivalent: "")
+    lazy var idleDelayItems: [NSMenuItem] = Self.delayOptions.map { seconds in
+        NSMenuItem(title: Self.delayTitle(seconds), action: #selector(setIdleDelay(_:)), keyEquivalent: "")
     }
     let aboutMenuItem = NSMenuItem(title: "关于", action: #selector(showAbout), keyEquivalent: "")
 
@@ -35,8 +36,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         core = Core(
             focusLossEnabled: focusLossEnabled,
             idleDetectionEnabled: idleDetectionEnabled,
-            focusLossDelay: TimeInterval(fdl > 0 ? fdl : 3),
-            idleDelay: TimeInterval(idl > 0 ? idl : 5)
+            focusLossDelay: TimeInterval(Self.normalizedDelay(fdl, fallback: 3)),
+            idleDelay: TimeInterval(Self.normalizedDelay(idl, fallback: 5))
         )
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -55,6 +56,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         syncUI()
     }
 
+    static func delayTitle(_ seconds: Int) -> String {
+        "\(seconds) 秒"
+    }
+
+    static func normalizedDelay(_ stored: Int, fallback: Int) -> Int {
+        delayOptions.contains(stored) ? stored : fallback
+    }
+
     // MARK: - Menu
 
     func buildMenu() {
@@ -66,7 +75,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         focusLossDelaySubmenu.toolTip = "失去焦点后等待时间"
         for (index, item) in focusLossDelayItems.enumerated() {
             item.target = self
-            item.tag = index + 1
+            item.tag = Self.delayOptions[index]
             focusLossDelayMenu.addItem(item)
         }
         focusLossDelaySubmenu.submenu = focusLossDelayMenu
@@ -77,7 +86,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         idleDelaySubmenu.toolTip = "无操作后等待时间"
         for (index, item) in idleDelayItems.enumerated() {
             item.target = self
-            item.tag = index + 1
+            item.tag = Self.delayOptions[index]
             idleDelayMenu.addItem(item)
         }
         idleDelaySubmenu.submenu = idleDelayMenu

@@ -3,6 +3,12 @@
 All notable changes to WeSafeChat.
 
 
+## [0.4.5] - 2026-12-31
+
+### Changed
+- 隐藏延时选项精简为 3、5、10、30、60 秒（原为 1~10 秒逐秒列出）
+- 旧版本保存的延时若不在新选项内，启动时回退到默认值（无焦点 3 秒、无操作 5 秒）
+
 ## [0.4.4] - 2026-08-25
 
 ### Fixed
@@ -74,6 +80,7 @@ All notable changes to WeSafeChat.
 ### Fixed
 - 修复 `install.sh` 中缺失的 `*)` case 标签
 
+[0.4.5]: https://github.com/CaffreySun/wesafechat/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/CaffreySun/wesafechat/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/CaffreySun/wesafechat/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/CaffreySun/wesafechat/compare/v0.4.1...v0.4.2
